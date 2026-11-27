@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warmindo Digital - Premium Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e74c3c;
+            --primary-dark: #c0392b;
+            --success: #27ae60;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--light); color: var(--dark); overflow-x: hidden; }
+
+        section {
+            display: none;
+            min-height: 100vh;
+            width: 100vw;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        section.active { display: flex; animation: fadeInPage 0.4s ease-out; }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .top-nav {
+            width: 100%; display: flex; align-items: center;
+            justify-content: space-between; margin-bottom: 20px; max-width: 500px;
+        }
+
+        .btn-back {
+            background: white; border: none; padding: 10px 18px;
+            border-radius: 50px; font-weight: 600; cursor: pointer;
+            box-shadow: var(--shadow); transition: 0.2s;
+        }
+        .btn-back:hover { background: #f1f2f6; }
+
+        /* Home */
+        #home {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                        url('https://images.unsplash.com/photo-1612927608282-d28073a20d1c?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            justify-content: center;
+            text-align: center;
+        }
+        #home * { color: white; }
+
+        .logo-circle {
+            width: 120px; height: 120px; background: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 5px solid var(--primary); margin: 0 auto 20px;
+            font-size: 3.5rem; box-shadow: 0 0 25px rgba(231,76,60,0.5);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Meja */
+        .meja-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .meja-btn {
+            width: 90px; height: 90px; background: white;
+            border: 2px solid transparent; border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; cursor: pointer; transition: 0.3s;
+            box-shadow: var(--shadow); font-size: 1.2rem;
+        }
+        .meja-btn:hover { border-color: var(--primary); color: var(--primary); transform: scale(1.05); }
+        .meja-btn.aktif { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* Menu */
+        .menu-container { width: 100%; max-width: 600px; padding-bottom: 120px; }
+
+        .category-title {
+            background: var(--primary); color: white; padding: 12px 20px;
+            border-radius: 12px; margin: 25px 0 15px; font-weight: 600; letter-spacing: 1px;
+        }
+
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+        .menu-card {
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow); transition: 0.3s;
+        }
+        .menu-card:hover { transform: translateY(-3px); }
+
+        .menu-img {
+            width: 100%; height: 120px; object-fit: cover;
+            background: #eee;
+        }
+        /* Fallback jika gambar gagal load */
+        .menu-img-fallback {
+            width: 100%; height: 120px;
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .menu-info { padding: 12px; }
+        .menu-info h4 { font-size: 0.85rem; margin-bottom: 5px; min-height: 40px; line-height: 1.3; }
+
+        .controls {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f1f2f6; border-radius: 12px; padding: 6px; margin-top: 10px;
+        }
+        .btn-qty {
+            border: none; width: 30px; height: 30px; border-radius: 8px;
+            cursor: pointer; font-weight: bold; transition: 0.2s; background: #dfe6e9;
+        }
+        .btn-qty:active { transform: scale(0.9); }
+        .btn-qty-plus { background: var(--primary) !important; color: white; }
+
+        /* Floating Cart */
+        .floating-cart {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            width: 85%; max-width: 400px; background: var(--success); color: white;
+            padding: 18px; border-radius: 50px; border: none; font-weight: 800;
+            box-shadow: 0 15px 35px rgba(39,174,96,0.4); cursor: pointer; z-index: 1000;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            transition: 0.3s; font-size: 0.95rem;
+        }
+        .floating-cart:hover { background: #219150; bottom: 35px; }
+
+        /* Receipt */
+        .card-struk {
+            background: white; padding: 30px; border-radius: 25px;
+            width: 100%; max-width: 450px; box-shadow: var(--shadow);
+        }
+
+        .struk-item {
+            display: flex; justify-content: space-between;
+            margin-bottom: 12px; align-items: flex-start;
+        }
+        .struk-item span { font-size: 0.9rem; flex: 1; padding-right: 10px; }
+        .struk-item b { font-size: 0.9rem; white-space: nowrap; }
+
+        .btn-main {
+            background: var(--primary); color: white; padding: 18px 35px;
+            border-radius: 50px; border: none; font-weight: 600; cursor: pointer;
+            width: 100%; transition: 0.3s; font-size: 1rem;
+        }
+        .btn-main:hover { background: var(--primary-dark); }
+
+        .btn-wa {
+            background: #25d366; color: white; padding: 18px 35px;
+            border-radius: 50px; border: none; font-weight: 600; cursor: pointer;
+            width: 100%; transition: 0.3s; font-size: 1rem; margin-top: 15px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-wa:hover { background: #1ebe5d; }
+
+        .kosong-msg {
+            text-align: center; color: #999; padding: 20px 0; font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HOME -->
+    <section id="home" class="active">
+        <div class="logo-circle">🍜</div>
+        <h1 style="font-size:2.5rem; font-weight:800; letter-spacing:2px;">WARMINDO</h1>
+        <p style="font-weight:300; opacity:0.9; margin-bottom:30px;">Makan Mewah, Harga Ramah</p>
+        <button class="btn-main" style="width:auto; padding:15px 50px;" onclick="bukaHalaman('meja')">MULAI PESAN</button>
+    </section>
+
+    <!-- MEJA -->
+    <section id="meja">
+        <div class="top-nav">
+            <button class="btn-back" onclick="bukaHalaman('home')">← Kembali</button>
+            <h2 style="font-weight:800;">Nomor Meja</h2>
+            <div style="width:80px"></div>
+        </div>
+        <p style="margin-bottom:20px; color:#7f8c8d;">Silakan pilih posisi duduk Anda</p>
+        <div class="meja-grid" id="render-meja"></div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+        <div class="menu-container">
+            <div class="top-nav">
+                <button class="btn-back" onclick="bukaHalaman('meja')">← Ganti Meja</button>
+                <b id="label-meja" style="color:var(--primary); background:white; padding:5px 15px; border-radius:50px; box-shadow:var(--shadow);">Meja: -</b>
+                <div style="width:80px"></div>
+            </div>
+            <div id="render-menu"></div>
+        </div>
+        <button class="floating-cart" id="cart-btn" onclick="bukaHalaman('bayar')" style="display:none;">
+            🛒 LIHAT KERANJANG (<span id="cart-count">0</span> item)
+        </button>
+    </section>
+
+    <!-- BAYAR / STRUK -->
+    <section id="bayar">
+        <div class="card-struk">
+            <h3 style="text-align:center; letter-spacing:1px; font-size:1.2rem;">🧾 STRUK PESANAN</h3>
+            <hr style="margin:20px 0; border:0; border-top:2px dashed #eee;">
+
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <span style="color:#7f8c8d; font-size:0.85rem;">No. Meja</span>
+                <b id="res-meja" style="color:var(--primary);">-</b>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+                <span style="color:#7f8c8d; font-size:0.85rem;">Waktu</span>
+                <b id="res-waktu" style="font-size:0.8rem; color:#636e72;"></b>
+            </div>
+
+            <hr style="margin-bottom:16px; border:0; border-top:1px solid #eee;">
+            <div id="item-summary"></div>
+
+            <div style="background:#f8f9fa; padding:20px; border-radius:15px; margin-top:20px;">
+                <small style="color:#7f8c8d;">Total yang harus dibayar:</small>
+                <h2 id="res-total" style="color:var(--primary); font-size:1.8rem;">Rp 0</h2>
+            </div>
+
+            <button class="btn-wa" onclick="kirimWhatsApp()">
+                📲 KIRIM KE WHATSAPP
+            </button>
+            <button class="btn-back" style="width:100%; margin-top:12px; text-align:center;" onclick="bukaHalaman('menu')">
+                + Tambah Menu Lagi
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // ========== DATA MENU ==========
+        const dataMenu = {
+            "MAKANAN": [
+                {
+                    nama: "Indomie Goreng Original",
+                    harga: 12000,
+                    img: "GAMBAR/indomie goreng.jpg",
+                    emoji: "🍜"
+                },
+                {
+                    nama: "MAGELANGAN",
+                    harga: 18000,
+                    img: "GAMBAR/Magelangan Warmindo.jpg",
+                    emoji: "🍳"
+                },
+                {
+                    nama: "Mie Kuah Telur",
+                    harga: 22000,
+                    img: "GAMBAR/mie_kuah_homemade.jpg",
+                    emoji: "🍚"
+                },
+                {
+                    nama: "Ayam Geprek",
+                    harga: 14000,
+                    img: "GAMBAR/Ayam_geprek.jpg",
+                    emoji: "🌶️"
+                }
+            ],
+            "MINUMAN": [
+                {
+                    nama: "Es Teh Manis Jumbo",
+                    harga: 5000,
+                    img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=300&q=80",
+                    emoji: "🧋"
+                },
+                {
+                    nama: "Es Jeruk Peras",
+                    harga: 7000,
+                    img: "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=300&q=80",
+                    emoji: "🍊"
+                },
+                {
+                    nama: "Susu Dingin",
+                    harga: 8000,
+                    img: "GAMBAR/susu.jpg",
+                    emoji: "☕"
+                },
+                {
+                    nama: "Kopi Hitam",
+                    harga: 5000,
+                    img: "https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=300&q=80",
+                    emoji: "☕"
+                }
+            ]
+        };
+
+        // ========== STATE ==========
+        let keranjang = {};
+        let noMeja = "-";
+
+        // No. WA pemilik — ganti dengan nomor asli
+        const NO_WA = "6281233162453";
+
+        // ========== NAVIGASI ==========
+        function bukaHalaman(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0, 0);
+
+            // Update info struk saat buka halaman bayar
+            if (id === 'bayar') {
+                document.getElementById('res-meja').textContent = noMeja === '-' ? '-' : 'Meja ' + noMeja;
+                document.getElementById('res-waktu').textContent = new Date().toLocaleString('id-ID');
+                updateKalkulasi();
+            }
+        }
+
+        // ========== RENDER MEJA ==========
+        const gridMeja = document.getElementById('render-meja');
+        for (let i = 1; i <= 9; i++) {
+            const btn = document.createElement('div');
+            btn.className = 'meja-btn';
+            btn.id = 'meja-btn-' + i;
+            btn.innerText = i;
+            btn.onclick = function () {
+                // Hapus status aktif semua tombol meja
+                document.querySelectorAll('.meja-btn').forEach(b => b.classList.remove('aktif'));
+                btn.classList.add('aktif');
+                noMeja = i;
+                document.getElementById('label-meja').innerText = "Meja: " + i;
+                bukaHalaman('menu');
+            };
+            gridMeja.appendChild(btn);
+        }
+
+        // ========== RENDER MENU ==========
+        function renderMenu() {
+            const container = document.getElementById('render-menu');
+            container.innerHTML = "";
+
+            for (let kategori in dataMenu) {
+                let html = `<div class="category-title">${kategori}</div><div class="menu-grid">`;
+
+                dataMenu[kategori].forEach(item => {
+                    // Buat ID aman: hanya huruf & angka
+                    const idHTML = item.nama.replace(/[^a-zA-Z0-9]/g, '');
+                    const qtyAwal = keranjang[item.nama] || 0;
+
+                    html += `
+                        <div class="menu-card">
+                            <img
+                                src="${item.img}"
+                                class="menu-img"
+                                alt="${item.nama}"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                            <div class="menu-img-fallback" style="display:none;">${item.emoji}</div>
+                            <div class="menu-info">
+                                <h4>${item.nama}</h4>
+                                <b style="color:var(--primary); font-size:1rem;">Rp ${item.harga.toLocaleString('id-ID')}</b>
+                                <div class="controls">
+                                    <button class="btn-qty" onclick="updateQty('${item.nama}', -1, '${idHTML}')">－</button>
+                                    <span id="qty-${idHTML}" style="font-weight:bold;">${qtyAwal}</span>
+                                    <button class="btn-qty btn-qty-plus" onclick="updateQty('${item.nama}', 1, '${idHTML}')">＋</button>
+                                </div>
+                            </div>
+                        </div>`;
+                });
+
+                html += `</div>`;
+                container.innerHTML += html;
+            }
+        }
+
+        // ========== UPDATE QTY ==========
+        function updateQty(nama, change, idHTML) {
+            if (!keranjang[nama]) keranjang[nama] = 0;
+            keranjang[nama] += change;
+            if (keranjang[nama] <= 0) delete keranjang[nama];
+
+            const el = document.getElementById('qty-' + idHTML);
+            if (el) el.innerText = keranjang[nama] || 0;
+
+            updateKalkulasi();
+        }
+
+        // ========== UPDATE KALKULASI & CART ==========
+        function updateKalkulasi() {
+            let total = 0;
+            let count = 0;
+            let summaryHTML = "";
+
+            // Gabungkan semua item menu jadi satu array untuk pencarian harga
+            const semuaMenu = Object.values(dataMenu).flat();
+
+            for (let nama in keranjang) {
+                const itemData = semuaMenu.find(m => m.nama === nama);
+                if (!itemData) continue;
+
+                const subtotal = itemData.harga * keranjang[nama];
+                total += subtotal;
+                count += keranjang[nama];
+
+                summaryHTML += `
+                    <div class="struk-item">
+                        <span>${nama}<br><small style="color:#7f8c8d;">x${keranjang[nama]}</small></span>
+                        <b>Rp ${subtotal.toLocaleString('id-ID')}</b>
+                    </div>`;
+            }
+
+            // Tampilkan / sembunyikan tombol keranjang
+            const cartBtn = document.getElementById('cart-btn');
+            cartBtn.style.display = count > 0 ? "flex" : "none";
+
+            document.getElementById('cart-count').innerText = count;
+            document.getElementById('res-total').innerText = "Rp " + total.toLocaleString('id-ID');
+            document.getElementById('item-summary').innerHTML =
+                summaryHTML || `<p class="kosong-msg">Belum ada menu yang dipilih 🍽️</p>`;
+        }
+
+        // ========== KIRIM WHATSAPP ==========
+        function kirimWhatsApp() {
+            if (Object.keys(keranjang).length === 0) {
+                alert("Keranjang masih kosong! Pilih menu dulu ya 😋");
+                return;
+            }
+
+            const semuaMenu = Object.values(dataMenu).flat();
+            const waktu = new Date().toLocaleString('id-ID');
+
+            let pesan = `*🍜 PESANAN WARMINDO DIGITAL*\n`;
+            pesan += `---------------------------\n`;
+            pesan += `*No. Meja:* ${noMeja}\n`;
+            pesan += `*Waktu:* ${waktu}\n`;
+            pesan += `---------------------------\n`;
+
+            let total = 0;
+            for (let nama in keranjang) {
+                const itemData = semuaMenu.find(m => m.nama === nama);
+                if (!itemData) continue;
+                const subtotal = itemData.harga * keranjang[nama];
+                total += subtotal;
+                pesan += `• ${nama} (x${keranjang[nama]}) = Rp ${subtotal.toLocaleString('id-ID')}\n`;
+            }
+
+            pesan += `---------------------------\n`;
+            pesan += `*TOTAL BAYAR: Rp ${total.toLocaleString('id-ID')}*\n`;
+            pesan += `---------------------------\n`;
+            pesan += `_Mohon ditunggu ya, pesanan segera kami proses! 🙏_`;
+
+            const encoded = encodeURIComponent(pesan);
+            window.open(`https://wa.me/${NO_WA}?text=${encoded}`, '_blank');
+        }
+
+        // ========== INIT ==========
+        renderMenu();
+    </script>
+</body>
+</html>

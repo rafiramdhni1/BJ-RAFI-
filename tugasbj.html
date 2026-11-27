@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warmindo Mas Bro</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E63946;
+    --yellow: #FFD60A;
+    --orange: #F4831F;
+    --brown: #3D1C02;
+    --cream: #FFF8F0;
+    --green: #2DC653;
+    --wa-green: #25D366;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--brown);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* SLIDES */
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transform: translateX(60px);
+    padding: 20px;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(0);
+  }
+  .slide.exit {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* NAV BUTTONS */
+  .nav-bar {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 14px;
+    z-index: 999;
+  }
+  .btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 12px 28px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-back {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .btn-back:hover { background: rgba(255,255,255,0.25); }
+  .btn-next {
+    background: var(--yellow);
+    color: var(--brown);
+  }
+  .btn-next:hover { background: #ffe84d; transform: scale(1.04); }
+  .btn-wa {
+    background: var(--wa-green);
+    color: #fff;
+    font-size: 16px;
+    padding: 14px 36px;
+  }
+  .btn-wa:hover { background: #1ebe5d; transform: scale(1.04); }
+  .btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  /* STEP DOTS */
+  .dots {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 999;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: all 0.3s;
+  }
+  .dot.active {
+    background: var(--yellow);
+    width: 28px;
+    border-radius: 5px;
+  }
+
+  /* ===== SLIDE 1 – INTRO ===== */
+  #slide1 {
+    background: linear-gradient(160deg, #5C1500 0%, #3D1C02 50%, #1a0a00 100%);
+  }
+  .logo-wrap {
+    position: relative;
+    margin-bottom: 18px;
+    animation: floatLogo 3s ease-in-out infinite;
+  }
+  @keyframes floatLogo {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .logo-bowl {
+    width: 140px; height: 140px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px;
+    box-shadow: 0 0 0 8px var(--orange), 0 0 40px rgba(244,131,31,0.5);
+    position: relative;
+  }
+  .logo-badge {
+    position: absolute;
+    top: -6px; right: -6px;
+    background: var(--red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 9px;
+    border-radius: 50px;
+    border: 2px solid #fff;
+    letter-spacing: 1px;
+  }
+  .brand-name {
+    font-family: 'Boogaloo', cursive;
+    font-size: 64px;
+    color: var(--yellow);
+    letter-spacing: 2px;
+    text-shadow: 4px 4px 0 var(--red), 6px 6px 0 rgba(0,0,0,0.3);
+    line-height: 1;
+  }
+  .brand-sub {
+    font-size: 16px;
+    color: var(--orange);
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  .slogan-box {
+    background: var(--red);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 14px 30px;
+    border-radius: 50px;
+    text-align: center;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+    max-width: 340px;
+    line-height: 1.4;
+  }
+  .slogan-box span { color: var(--yellow); }
+  .stars {
+    margin-top: 18px;
+    color: var(--yellow);
+    font-size: 22px;
+    letter-spacing: 4px;
+  }
+
+  /* ===== SLIDE 2 – MEJA ===== */
+  #slide2 {
+    background: linear-gradient(160deg, #1a0a00 0%, #3D1C02 100%);
+  }
+  .slide-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: 42px;
+    color: var(--yellow);
+    text-align: center;
+    margin-bottom: 6px;
+    text-shadow: 3px 3px 0 var(--red);
+  }
+  .slide-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    margin-bottom: 26px;
+    text-align: center;
+  }
+  .meja-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 400px;
+  }
+  .meja-card {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 22px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .meja-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .meja-card:hover::before,
+  .meja-card.selected::before { opacity: 1; }
+  .meja-card > * { position: relative; z-index: 1; }
+  .meja-icon { font-size: 36px; margin-bottom: 6px; }
+  .meja-num {
+    font-family: 'Boogaloo', cursive;
+    font-size: 22px;
+    color: #fff;
+    transition: color 0.2s;
+  }
+  .meja-card:hover .meja-num,
+  .meja-card.selected .meja-num { color: var(--brown); }
+  .meja-card.selected {
+    box-shadow: 0 0 0 3px var(--yellow), 0 6px 20px rgba(255,214,10,0.4);
+  }
+  .meja-chosen {
+    margin-top: 16px;
+    color: var(--green);
+    font-weight: 800;
+    font-size: 15px;
+    min-height: 22px;
+  }
+
+  /* ===== SLIDE 3 – MENU ===== */
+  #slide3 {
+    background: linear-gradient(160deg, #3D1C02 0%, #1a0a00 100%);
+    padding-bottom: 80px;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .menu-card {
+    background: rgba(255,255,255,0.07);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .menu-card.selected {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 2px var(--yellow), 0 8px 24px rgba(255,214,10,0.3);
+  }
+  .menu-img-wrap {
+    width: 100%;
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .menu-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+    display: block;
+  }
+  .menu-card:hover .menu-img,
+  .menu-card.selected .menu-img { transform: scale(1.08); }
+  .menu-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.7) 100%);
+  }
+  .menu-selected-badge {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: var(--yellow);
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 50px;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .menu-card.selected .menu-selected-badge {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .menu-body {
+    padding: 10px 12px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .menu-name {
+    font-weight: 900;
+    font-size: 15px;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .menu-price {
+    font-size: 13px;
+    color: var(--yellow);
+    font-weight: 700;
+  }
+  .menu-qty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50px;
+    padding: 5px 10px;
+    margin-top: 2px;
+  }
+  .qty-btn {
+    background: none;
+    border: none;
+    color: var(--yellow);
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    transition: transform 0.15s;
+    font-weight: 900;
+  }
+  .qty-btn:hover { transform: scale(1.35); }
+  .qty-num {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 900;
+    font-size: 15px;
+    color: #fff;
+  }
+
+  /* ===== SLIDE 4 – RINGKASAN ===== */
+  #slide4 {
+    background: linear-gradient(160deg, #1a0a00 0%, #2d1000 50%, #3D1C02 100%);
+  }
+  .summary-box {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,214,10,0.3);
+    border-radius: 22px;
+    padding: 26px 24px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 18px;
+  }
+  .summary-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: 20px;
+    color: var(--yellow);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    gap: 12px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-label { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .summary-val { font-weight: 900; color: #fff; text-align: right; }
+  .total-row {
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 2px dashed rgba(255,214,10,0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .total-label { font-size: 15px; color: var(--yellow); font-weight: 700; }
+  .total-val { font-family: 'Boogaloo', cursive; font-size: 28px; color: var(--yellow); }
+  .catatan-area {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    padding: 12px 16px;
+    resize: none;
+    outline: none;
+    margin-bottom: 18px;
+  }
+  .catatan-area::placeholder { color: rgba(255,255,255,0.3); }
+  .catatan-area:focus { border-color: var(--yellow); }
+
+  /* empty state */
+  .empty-note {
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    font-style: italic;
+    padding: 8px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- DOTS -->
+<div class="dots">
+  <div class="dot active" id="d0"></div>
+  <div class="dot" id="d1"></div>
+  <div class="dot" id="d2"></div>
+  <div class="dot" id="d3"></div>
+</div>
+
+<!-- ===== SLIDE 1 ===== -->
+<div class="slide active" id="slide1">
+  <div class="logo-wrap">
+    <div class="logo-bowl">🍜<span class="logo-badge">HOT</span></div>
+  </div>
+  <div class="brand-name">Warmindo</div>
+  <div class="brand-sub">Mas Bro</div>
+  <div class="slogan-box">
+    "Makan <span>Hemat</span>, Rasa <span>Bintang</span>,<br>Bikin Kenyang Semalaman!"
+  </div>
+  <div class="stars">★ ★ ★ ★ ★</div>
+</div>
+
+<!-- ===== SLIDE 2 ===== -->
+<div class="slide" id="slide2">
+  <div class="slide-title">🪑 Pilih Meja</div>
+  <div class="slide-desc">Silakan pilih meja yang kamu inginkan</div>
+  <div class="meja-grid">
+    <div class="meja-card" onclick="pilihMeja(1,this)">
+      <div class="meja-icon">🪑</div>
+      <div class="meja-num">Meja 1</div>
+    </div>
+    <div class="meja-card" onclick="pilihMeja(2,this)">
+      <div class="meja-icon">🪑</div>
+      <div class="meja-num">Meja 2</div>
+    </div>
+    <div class="meja-card" onclick="pilihMeja(3,this)">
+      <div class="meja-icon">🪑</div>
+      <div class="meja-num">Meja 3</div>
+    </div>
+    <div class="meja-card" onclick="pilihMeja(4,this)">
+      <div class="meja-icon">🪑</div>
+      <div class="meja-num">Meja 4</div>
+    </div>
+  </div>
+  <div class="meja-chosen" id="mejaChosen"></div>
+</div>
+
+<!-- ===== SLIDE 3 ===== -->
+<div class="slide" id="slide3">
+  <div class="slide-title">🍽️ Pilih Menu</div>
+  <div class="slide-desc">Boleh pilih lebih dari satu!</div>
+  <div class="menu-grid">
+
+    <!-- NASI GORENG -->
+    <div class="menu-card" id="menu-nasigoreng" onclick="toggleMenu('nasigoreng',this)">
+      <div class="menu-img-wrap">
+        <img class="menu-img"
+          src="GAMBAR/Magelangan Warmindo.jpg"
+          alt="Nasi Goreng"
+          onerror="this.src='https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&q=80'">
+        <div class="menu-img-overlay"></div>
+        <div class="menu-selected-badge">✓ DIPILIH</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Nasi Goreng</div>
+        <div class="menu-price">Rp 12.000</div>
+        <div class="menu-qty" onclick="event.stopPropagation()">
+          <button class="qty-btn" onclick="ubahQty('nasigoreng',-1)">−</button>
+          <span class="qty-num" id="qty-nasigoreng">0</span>
+          <button class="qty-btn" onclick="ubahQty('nasigoreng',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INDOMIE GORENG -->
+    <div class="menu-card" id="menu-indomiegoreng" onclick="toggleMenu('indomiegoreng',this)">
+      <div class="menu-img-wrap">
+        <img class="menu-img"
+          src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&q=80"
+          alt="Indomie Goreng"
+          onerror="this.src='https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?w=400&q=80'">
+        <div class="menu-img-overlay"></div>
+        <div class="menu-selected-badge">✓ DIPILIH</div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-name">Indomie Goreng</div>
+        <div class="menu-price">Rp 8.000</div>
+        <div class="menu-qty" onclick="event.stopPropagation()">
+          <button class="qty-btn" onclick="ubahQty('indomiegoreng',-1)">−</button>
+          <span class="qty-num" id="qty-indomiegoreng">0</span>
+          <button class="qty-btn" onclick="ubahQty('indomiegoreng',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== SLIDE 4 ===== -->
+<div class="slide" id="slide4">
+  <div class="slide-title">📋 Ringkasan Pesanan</div>
+  <div class="summary-box" id="summaryBox"></div>
+  <textarea class="catatan-area" id="catatan" rows="2" placeholder="Catatan tambahan (opsional)... contoh: pedas banget!"></textarea>
+  <div class="nav-bar" style="position:relative;bottom:auto;transform:none;margin-bottom:0;">
+    <button class="btn btn-back" onclick="goTo(2)">← Kembali</button>
+    <button class="btn btn-wa" onclick="kirimWA()">📲 Pesan via WA</button>
+  </div>
+</div>
+
+<!-- NAV BAR (slides 1-3) -->
+<div class="nav-bar" id="navBar">
+  <button class="btn btn-back" id="btnBack" onclick="prevSlide()" disabled>← Kembali</button>
+  <button class="btn btn-next" id="btnNext" onclick="nextSlide()">Selanjutnya →</button>
+</div>
+
+<script>
+  // ===== STATE =====
+  let currentSlide = 0;
+  let selectedMeja = null;
+  const menuData = {
+    nasigoreng:    { nama: 'Nasi Goreng',    harga: 12000, qty: 0 },
+    indomiegoreng: { nama: 'Indomie Goreng', harga: 8000,  qty: 0 },
+  };
+
+  // No. WA pemilik warmindo (ganti dengan nomor asli)
+  const WA_NUMBER = '6281234567890'; // ← GANTI NOMOR INI
+
+  // ===== NAVIGATION =====
+  function goTo(idx) {
+    if (idx < 0 || idx > 3) return;
+    // Validate
+    if (idx === 2 && !selectedMeja) {
+      alert('Pilih meja dulu ya! 😊');
+      return;
+    }
+    if (idx === 3) {
+      const ada = Object.values(menuData).some(m => m.qty > 0);
+      if (!ada) { alert('Pilih menu dulu ya! 😋'); return; }
+      renderSummary();
+    }
+    const slides = document.querySelectorAll('.slide');
+    slides[currentSlide].classList.remove('active');
+    slides[currentSlide].classList.add('exit');
+    setTimeout(() => slides[currentSlide].classList.remove('exit'), 500);
+    currentSlide = idx;
+    slides[currentSlide].classList.add('active');
+    updateDots();
+    updateNavBar();
+  }
+
+  function nextSlide() { goTo(currentSlide + 1); }
+  function prevSlide() { goTo(currentSlide - 1); }
+
+  function updateDots() {
+    document.querySelectorAll('.dot').forEach((d,i) => {
+      d.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function updateNavBar() {
+    const navBar = document.getElementById('navBar');
+    const btnBack = document.getElementById('btnBack');
+    const btnNext = document.getElementById('btnNext');
+    // Hide global nav on slide 4 (has its own nav)
+    navBar.style.display = currentSlide === 3 ? 'none' : 'flex';
+    btnBack.disabled = currentSlide === 0;
+    btnNext.textContent = currentSlide === 2 ? 'Lihat Pesanan →' : 'Selanjutnya →';
+  }
+
+  // ===== MEJA =====
+  function pilihMeja(num, el) {
+    document.querySelectorAll('.meja-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedMeja = num;
+    document.getElementById('mejaChosen').textContent = `✅ Meja ${num} dipilih!`;
+  }
+
+  // ===== MENU =====
+  function toggleMenu(id, el) {
+    if (menuData[id].qty === 0) {
+      menuData[id].qty = 1;
+      document.getElementById('qty-' + id).textContent = 1;
+      el.classList.add('selected');
+    }
+    // clicking the card when already selected just deselects if qty > 0
+    // handled via qty buttons below
+  }
+
+  function ubahQty(id, delta) {
+    const m = menuData[id];
+    m.qty = Math.max(0, m.qty + delta);
+    document.getElementById('qty-' + id).textContent = m.qty;
+    const card = document.getElementById('menu-' + id);
+    if (m.qty > 0) card.classList.add('selected');
+    else card.classList.remove('selected');
+  }
+
+  // ===== SUMMARY =====
+  function renderSummary() {
+    const box = document.getElementById('summaryBox');
+    const items = Object.values(menuData).filter(m => m.qty > 0);
+    let total = 0;
+    let html = `<div class="summary-title">🧾 Detail Pesanan</div>`;
+    html += `<div class="summary-row"><span class="summary-label">🪑 Meja</span><span class="summary-val">Meja ${selectedMeja}</span></div>`;
+    items.forEach(m => {
+      const sub = m.harga * m.qty;
+      total += sub;
+      html += `<div class="summary-row">
+        <span class="summary-label">${m.nama} × ${m.qty}</span>
+        <span class="summary-val">Rp ${sub.toLocaleString('id-ID')}</span>
+      </div>`;
+    });
+    html += `<div class="total-row">
+      <span class="total-label">💰 Total</span>
+      <span class="total-val">Rp ${total.toLocaleString('id-ID')}</span>
+    </div>`;
+    box.innerHTML = html;
+  }
+
+  // ===== KIRIM WA =====
+  function kirimWA() {
+    const items = Object.values(menuData).filter(m => m.qty > 0);
+    if (!items.length || !selectedMeja) { alert('Pesanan belum lengkap!'); return; }
+    const catatan = document.getElementById('catatan').value.trim();
+    let total = items.reduce((s,m) => s + m.harga * m.qty, 0);
+
+    let msg = `🍜 *PESANAN WARMINDO MAS BRO* 🍜\n\n`;
+    msg += `🪑 *Meja:* ${selectedMeja}\n\n`;
+    msg += `📋 *Menu:*\n`;
+    items.forEach(m => {
+      msg += `• ${m.nama} × ${m.qty}  → Rp ${(m.harga*m.qty).toLocaleString('id-ID')}\n`;
+    });
+    msg += `\n💰 *Total: Rp ${total.toLocaleString('id-ID')}*`;
+    if (catatan) msg += `\n\n📝 *Catatan:* ${catatan}`;
+    msg += `\n\n_Pesanan dikirim via web Warmindo Mas Bro_ 🙏`;
+
+    const encoded = encodeURIComponent(msg);
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encoded}`, '_blank');
+  }
+</script>
+</body>
+</html>
